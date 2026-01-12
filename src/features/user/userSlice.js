@@ -32,7 +32,7 @@ export const getAllUsers = createAsyncThunk('users/getAllUsers', async(user,{rej
 
 export const updateUser = createAsyncThunk('users/updateUser', async(user,{rejectWithValue})=>{
     try {
-        await apiIntance.patch(`/users/${id}`, user)
+        await apiIntance.patch(`/users/${user.id}`, user)
         return user;
     } catch (error) {
         return rejectWithValue({error: error.message});
