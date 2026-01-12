@@ -14,17 +14,19 @@ export const createUser = createAsyncThunk('users/createUser',async(user, {rejec
 
 export const deleteUser = createAsyncThunk('users/deleteUser', async(id, {rejectWithValue})=>{
     try {
-        let response = await apiIntance.delete(`/users/${id}`)
-        return response.data;
+         await apiIntance.delete(`/users/${id}`)
+        
+        return id;
     } catch (error) {
         return rejectWithValue({error: error.message});
     }
 })
 
-export const getAllUsers = createAsyncThunk('users/getAllUsers', async(user,{rejectWithValue})=>{
+export const getAllUsers = createAsyncThunk('users/getAllUsers', async(_,{rejectWithValue})=>{
     try {
         let response = await apiIntance.get('/users')
         return response.data
+        
     } catch (error) {
         return rejectWithValue({error: error.message});
     }
@@ -65,12 +67,12 @@ const userSlice = createSlice({
             state.users = action.payload;
         })
 
-        builder.addCase(updateUser.fulfilled, (state,actioon)=>{
-            let {id} = actioon.payload
+        builder.addCase(updateUser.fulfilled, (state,action)=>{
+            let {id} = action.payload
 
             state.users = state.users.map((val)=>{
                 if(val.id == id){
-                    return actioon.payload
+                    return action.payload
                 }
                 return val;
             })
